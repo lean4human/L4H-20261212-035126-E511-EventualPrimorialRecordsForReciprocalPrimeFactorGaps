@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035126-E511-EventualPrimorialRecordsForReciprocalPrimeFactorGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, list its distinct prime factors as $q_1<\\cdots<q_k$ and set $h(n)=\\sum_{i=1}^{k-1}\\frac{1}{q_{i+1}-q_i}$. The sum is zero when there are fewer than two factors. For a cutoff $x$, let $N(x)=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$. Is $N(x)$ a strict record for $h$ at every sufficiently large cutoff? Specifically, is there a cutoff $X\\ge 2$ such that for every $x\\ge X$ and every positive integer $m<N(x)$, one has $h(m)<h(N(x))$?",
+          "title": "Eventual primorial records for sums of reciprocal gaps between consecutive prime factors",
+          "value": "The question asks whether a product of the smallest primes eventually always beats every smaller positive integer in the sum of reciprocal gaps between consecutive prime factors. The authors construct a smaller integer with a strictly larger sum at every sufficiently large cutoff."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，将互异质因子按递增顺序记作 $q_1<\\cdots<q_k$，定义 $h(n)=\\sum_{i=1}^{k-1}\\frac{1}{q_{i+1}-q_i}$。互异质因子不足两个时，此和为零。给定截点 $x$，记 $N(x)=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$。$N(x)$ 是否在每个充分大的截点都创下 $h$ 的严格纪录？也就是说，是否存在截点 $X\\ge 2$，使每个 $x\\ge X$ 和每个满足 $m<N(x)$ 的正整数 $m$ 都有 $h(m)<h(N(x))$？",
+          "title": "素数连乘数最终能否一直创下相邻质因子间距倒数和纪录",
+          "value": "这道问题考察从最小的素数开始逐个相乘，所得乘积的相邻质因子间距倒数和能否从某个截点起始终严格超过每个较小正整数。原作者对每个充分大的截点都构造了一个倒数和严格更大的较小正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Jean-Louis Nicolas"
+        ],
+        "locator": "Printed page three hundred eighty-one, the definition of the reciprocal gap sum and the first question about records for the prime product. Theorem One starts on the next page.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Jean-Louis Nicolas posed the record question and answered it in the same article. Their Theorem One proves unconditionally that at every sufficiently large cutoff a smaller positive integer has a strictly larger sum.",
+        "revision": "c9932ddb5ebcfbc50e68cb8f056cb674ababc55d",
+        "sha256": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb"
+      },
+      "state": "preparing",
+      "target_digest": "8965bbdd538ac14fe05fc9145453553ba31d194bd831ac236eb5161f295fbcc8"
+    }
+  }
 }
