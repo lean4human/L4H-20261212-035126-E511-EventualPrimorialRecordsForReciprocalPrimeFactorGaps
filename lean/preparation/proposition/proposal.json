@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, list its distinct prime factors as $q_1<\\cdots<q_k$",
+      "id": "distinct-prime-factors",
+      "lean_fragment": "let gapSum := fun n : ℕ =>\n    let primes := n.primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$h(n)=\\sum_{i=1}^{k-1}\\frac{1}{q_{i+1}-q_i}$. The sum is zero when there are fewer than two factors.",
+      "id": "consecutive-reciprocal-gap-sum",
+      "lean_fragment": "Finset.sum primes (fun p =>\n      Finset.sum primes (fun q =>\n        if p < q ∧ primes.filter (fun r => p < r ∧ r < q) = ∅ then\n          ((q - p : ℕ) : ℚ)⁻¹\n        else\n          0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a cutoff $x$, let $N(x)=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$.",
+      "id": "inclusive-prime-product",
+      "lean_fragment": "let primorial := fun x : ℕ =>\n    Finset.prod ((Finset.range (x + 1)).filter Nat.Prime) (fun p => p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It suffices to take integer cutoffs $x\\ge 2$. At a real cutoff $x\\ge 2$ the prime product is the same as at $\\lfloor x\\rfloor$.",
+      "id": "eventual-integer-cutoffs",
+      "lean_fragment": "∃ cutoff : ℕ, 2 ≤ cutoff ∧\n    ∀ x : ℕ, cutoff ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specifically, is there a cutoff $X\\ge 2$ such that for every $x\\ge X$ and every positive integer $m<N(x)$, one has $h(m)<h(N(x))$?",
+      "id": "strict-champion",
+      "lean_fragment": "∃ cutoff : ℕ, 2 ≤ cutoff ∧\n    ∀ x : ℕ, cutoff ≤ x → ∀ m : ℕ, 0 < m → m < primorial x →\n      gapSum m < gapSum (primorial x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c9932ddb5ebcfbc50e68cb8f056cb674ababc55d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether one threshold makes every ensuing prime product strictly outperform every smaller positive integer by that sum.",
+      "credit": "Paul Erdős and Jean-Louis Nicolas posed the question on printed page three hundred eighty-one in their 1989 article. Their first theorem constructs a smaller positive integer with a strictly larger sum at every sufficiently large cutoff.",
+      "motivation": "Multiplying the primes up to a cutoff gives a natural candidate for a record in the sum of reciprocal gaps between consecutive distinct prime factors.",
+      "statement": "For a positive integer $n$, list its distinct prime factors as $q_1<\\cdots<q_k$ and set $h(n)=\\sum_{i=1}^{k-1}\\frac{1}{q_{i+1}-q_i}$. The sum is zero when there are fewer than two factors. For a cutoff $x$, let $N(x)=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$. Is $N(x)$ a strict record for $h$ at every sufficiently large cutoff? Specifically, is there a cutoff $X\\ge 2$ such that for every $x\\ge X$ and every positive integer $m<N(x)$, one has $h(m)<h(N(x))$?",
+      "title": "Eventual primorial records for sums of reciprocal gaps between consecutive prime factors"
+    },
+    "zh": {
+      "contribution": "形式化命题询问是否存在同一个阈值，使其后的每个素数连乘数在该倒数和上都严格超过所有比它小的正整数。",
+      "credit": "保罗·埃尔德什与让-路易·尼古拉在一九八九年论文的印刷页第三百八十一提出此问。两人同篇的定理一对每个充分大的截点都构造了倒数和严格更大的较小正整数。",
+      "motivation": "将截至给定截点的素数全部相乘，所得整数自然可用来考察相邻互异质因子间距的倒数和能否创下新高。",
+      "statement": "对正整数 $n$，将互异质因子按递增顺序记作 $q_1<\\cdots<q_k$，定义 $h(n)=\\sum_{i=1}^{k-1}\\frac{1}{q_{i+1}-q_i}$。互异质因子不足两个时，此和为零。给定截点 $x$，记 $N(x)=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$。$N(x)$ 是否在每个充分大的截点都创下 $h$ 的严格纪录？也就是说，是否存在截点 $X\\ge 2$，使每个 $x\\ge X$ 和每个满足 $m<N(x)$ 的正整数 $m$ 都有 $h(m)<h(N(x))$？",
+      "title": "素数连乘数最终能否一直创下相邻质因子间距倒数和纪录"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035126-E511-EventualPrimorialRecordsForReciprocalPrimeFactorGaps",
+  "review_scope": {
+    "boundary_cases": "The prime cutoff is inclusive. A prime factor set of size zero or one gives a zero gap sum. The comparison excludes the prime product itself and treats ties with smaller positive integers as failures.",
+    "correspondence": {
+      "conclusion": "At every cutoff from the threshold onward, the sum at every eligible smaller positive integer must be strictly less than the sum at the prime product.",
+      "correspondence": "The paper and the frozen manuscript use different letter case for the prime product. Integral cutoffs suffice because the eligible primes change only at integer prime values.",
+      "definitions": "The finite prime factor set retains each distinct factor once. The rational sum uses increasing pairs with no intermediate prime factor. The product takes all primes at most the cutoff.",
+      "hypotheses": "The cutoff is a natural number at or above a single threshold of at least two. Every comparison integer is positive and strictly smaller than the prime product.",
+      "reviewer": "site-review-0f_rIHavSCJVZBhn-jYtSnxZiwHMFPJccuazXKStx0s",
+      "scope": "This is the first champion question on printed page 381 in its eventual form. The paper gives its unconditional written disproof as Theorem One, beginning on printed page 382 and ending atop page 383.",
+      "source_statement": "Printed page 381 defines the reciprocal sum and strict champions, then asks whether the product of all primes up to a cutoff is a champion for the consecutive prime factor sum."
+    },
+    "dependencies": "The target uses Mathlib for finite products, finite sums, natural prime factors and rational arithmetic. Theorem One supplies the written disproof independently of the two prime distribution hypotheses in Theorem Two.",
+    "domains": "Lean uses natural numbers for cutoffs and integer inputs, with positivity imposed on each competitor. Positivity of each prime product follows from the factors. Reciprocal gaps are rationals.",
+    "nonvacuity": "Every proposed threshold admits itself and every larger natural cutoff. Their products contain the prime two, so the smaller positive integer one is always an eligible competitor.",
+    "preparer": "site-publication-c9932ddb5ebcfbc50e68cb8f056cb674ababc55d",
+    "reviewer": "site-review-0f_rIHavSCJVZBhn-jYtSnxZiwHMFPJccuazXKStx0s",
+    "source_sha256": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb",
+    "target_digest": "8965bbdd538ac14fe05fc9145453553ba31d194bd831ac236eb5161f295fbcc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Jean-Louis Nicolas"
+    ],
+    "locator": "Printed page three hundred eighty-one, the definition of the reciprocal gap sum and the first question about records for the prime product. Theorem One starts on the next page.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Jean-Louis Nicolas posed the record question and answered it in the same article. Their Theorem One proves unconditionally that at every sufficiently large cutoff a smaller positive integer has a strictly larger sum.",
+    "revision": "c9932ddb5ebcfbc50e68cb8f056cb674ababc55d",
+    "sha256": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb"
+  },
+  "source_digest": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb",
+  "sources": {
+    "README.md": {
+      "sha256": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let primorial := fun x : ℕ =>\n    Finset.prod ((Finset.range (x + 1)).filter Nat.Prime) (fun p => p)\n  let gapSum := fun n : ℕ =>\n    let primes := n.primeFactors\n    Finset.sum primes (fun p =>\n      Finset.sum primes (fun q =>\n        if p < q ∧ primes.filter (fun r => p < r ∧ r < q) = ∅ then\n          ((q - p : ℕ) : ℚ)⁻¹\n        else\n          0))\n  ∃ cutoff : ℕ, 2 ≤ cutoff ∧\n    ∀ x : ℕ, cutoff ≤ x → ∀ m : ℕ, 0 < m → m < primorial x →\n      gapSum m < gapSum (primorial x)\n",
+    "state": "preparing",
+    "target_digest": "8965bbdd538ac14fe05fc9145453553ba31d194bd831ac236eb5161f295fbcc8"
+  },
+  "target_id": "proposition"
+}

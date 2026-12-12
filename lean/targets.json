@@ -24,6 +24,30 @@
           "value": "这道问题考察从最小的素数开始逐个相乘，所得乘积的相邻质因子间距倒数和能否从某个截点起始终严格超过每个较小正整数。原作者对每个充分大的截点都构造了一个倒数和严格更大的较小正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime cutoff is inclusive. A prime factor set of size zero or one gives a zero gap sum. The comparison excludes the prime product itself and treats ties with smaller positive integers as failures.",
+        "correspondence": {
+          "conclusion": "At every cutoff from the threshold onward, the sum at every eligible smaller positive integer must be strictly less than the sum at the prime product.",
+          "correspondence": "The paper and the frozen manuscript use different letter case for the prime product. Integral cutoffs suffice because the eligible primes change only at integer prime values.",
+          "definitions": "The finite prime factor set retains each distinct factor once. The rational sum uses increasing pairs with no intermediate prime factor. The product takes all primes at most the cutoff.",
+          "hypotheses": "The cutoff is a natural number at or above a single threshold of at least two. Every comparison integer is positive and strictly smaller than the prime product.",
+          "reviewer": "site-review-0f_rIHavSCJVZBhn-jYtSnxZiwHMFPJccuazXKStx0s",
+          "scope": "This is the first champion question on printed page 381 in its eventual form. The paper gives its unconditional written disproof as Theorem One, beginning on printed page 382 and ending atop page 383.",
+          "source_statement": "Printed page 381 defines the reciprocal sum and strict champions, then asks whether the product of all primes up to a cutoff is a champion for the consecutive prime factor sum."
+        },
+        "dependencies": "The target uses Mathlib for finite products, finite sums, natural prime factors and rational arithmetic. Theorem One supplies the written disproof independently of the two prime distribution hypotheses in Theorem Two.",
+        "domains": "Lean uses natural numbers for cutoffs and integer inputs, with positivity imposed on each competitor. Positivity of each prime product follows from the factors. Reciprocal gaps are rationals.",
+        "evidence": {
+          "audit_sha256": "37a1087b25680c8685974616c6153415103f68c6c825d953b9ba8c9f08ed05f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5a10cb6506697f7a148545d75d1629d8a1031ab86ca9c567630ff6af28a47f4"
+        },
+        "nonvacuity": "Every proposed threshold admits itself and every larger natural cutoff. Their products contain the prime two, so the smaller positive integer one is always an eligible competitor.",
+        "preparer": "site-publication-c9932ddb5ebcfbc50e68cb8f056cb674ababc55d",
+        "reviewer": "site-review-0f_rIHavSCJVZBhn-jYtSnxZiwHMFPJccuazXKStx0s",
+        "source_sha256": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb",
+        "target_digest": "8965bbdd538ac14fe05fc9145453553ba31d194bd831ac236eb5161f295fbcc8"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "c9932ddb5ebcfbc50e68cb8f056cb674ababc55d",
         "sha256": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8965bbdd538ac14fe05fc9145453553ba31d194bd831ac236eb5161f295fbcc8"
     }
   }

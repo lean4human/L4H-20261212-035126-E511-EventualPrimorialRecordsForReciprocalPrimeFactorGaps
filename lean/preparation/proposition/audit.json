@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The integer one has an empty prime factor set and each prime power has a singleton prime factor set.",
+      "clause": "distinct-prime-factors",
+      "conclusion": "The finite set supplies exactly the factors to sort for the increasing list in the original definition.",
+      "definitions": "The finite set of natural prime factors contains each prime divisor once regardless of its exponent.",
+      "dependencies": "Mathlib supplies natural number prime factor sets through the import at the start of the target.",
+      "hypotheses": "The prime product and each comparison integer have the positive domain required by the factorization.",
+      "nonvacuity": "The prime product contains two at each admissible cutoff and the comparison domain always includes one.",
+      "quantifiers": "For each positive input, the source lists each distinct prime factor in strictly increasing order.",
+      "scope_and_credit": "The factorization is the one used by Erdős and Nicolas on printed page 381 for the first champion question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no contributing pair for zero or one distinct prime factor. Strict ordering prevents division by zero.",
+      "clause": "consecutive-reciprocal-gap-sum",
+      "conclusion": "Each accepted pair contributes the rational reciprocal of the positive difference of the second factor and the first.",
+      "definitions": "The pair test requires increasing order and an empty set of strictly intermediate prime factors, which selects precisely consecutive pairs.",
+      "dependencies": "The definition uses finite sums, natural subtraction of a smaller number, the rational embedding and rational inversion.",
+      "hypotheses": "Each contributing pair consists of two distinct prime divisors of the input with the first smaller than the second.",
+      "nonvacuity": "A positive integer with two distinct prime factors has one consecutive pair whose positive rational reciprocal contributes.",
+      "quantifiers": "The source index runs from one through one less than the factor count, visiting every adjacent pair once.",
+      "scope_and_credit": "Printed page 381 defines the consecutive sum for the first question and separately defines the all-pairs statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime equal to the cutoff is included. At cutoff two the product is two. Below two the empty product is one.",
+      "clause": "inclusive-prime-product",
+      "conclusion": "The resulting natural number is the source prime product, both the comparison bound and the input for the champion score.",
+      "definitions": "The finite range ending before the successor of the cutoff, filtered for primality, realizes the inclusive prime product.",
+      "dependencies": "The product depends on finite ranges, the prime predicate and finite multiplication on natural numbers.",
+      "hypotheses": "The cutoff is a natural number in Lean and the eventual-record predicate considers cutoffs from its threshold onward.",
+      "nonvacuity": "Every admissible cutoff includes the prime two, so the primorial is at least two and has smaller positive competitors.",
+      "quantifiers": "For each cutoff the product ranges over every prime at most that cutoff, using each prime once.",
+      "scope_and_credit": "The inclusive product appears on printed page 381 and in Theorem One on printed page 382.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The floor leaves integral cutoffs unchanged, so the record test uses the same product at exact prime cutoffs.",
+      "clause": "eventual-integer-cutoffs",
+      "conclusion": "The natural-cutoff statement and the real-cutoff statement have the same eventual meaning because the record test depends on the prime product.",
+      "definitions": "For a real cutoff the primes in the product are exactly those at or below its integer floor.",
+      "dependencies": "The reduction to integer cutoffs uses the integrality of primes and the inclusion of the upper endpoint in the product.",
+      "hypotheses": "The threshold can be increased to an integer at least two. This preserves every assertion about sufficiently large cutoffs.",
+      "nonvacuity": "The cutoff quantifier includes the threshold itself and all of its natural successors for every choice of threshold.",
+      "quantifiers": "One natural threshold is chosen before quantifying over every natural cutoff at or above it.",
+      "scope_and_credit": "The surrounding discussion on printed page 381 and Theorem One support the eventual interpretation of the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie with a smaller positive integer already defeats a strict record. The strict upper bound excludes comparison of the primorial with itself.",
+      "clause": "strict-champion",
+      "conclusion": "The target is the affirmative champion claim. Theorem One gives a smaller positive integer with strictly larger score at every sufficiently large cutoff, refuting it.",
+      "definitions": "A champion for the reciprocal sum must strictly exceed the score at every smaller positive integer.",
+      "dependencies": "The Lean comparison uses finite rational sums and order. The unconditional written disproof uses a prime-gap result of Maier.",
+      "hypotheses": "The competitor is positive and strictly below the prime product. The cutoff is at least the chosen threshold.",
+      "nonvacuity": "At each admissible cutoff one is a valid positive smaller integer because the prime product contains two.",
+      "quantifiers": "After one threshold is chosen, every qualifying cutoff and every positive integer below its prime product are universally quantified.",
+      "scope_and_credit": "Erdős and Nicolas posed the first question on printed page 381 and proved the stronger eventual failure on printed pages 382 and 383.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5a10cb6506697f7a148545d75d1629d8a1031ab86ca9c567630ff6af28a47f4",
+  "repository": "lean4human/L4H-20261212-035126-E511-EventualPrimorialRecordsForReciprocalPrimeFactorGaps",
+  "reviewer_operation": "site-review-0f_rIHavSCJVZBhn-jYtSnxZiwHMFPJccuazXKStx0s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 381 of the 1989 Erdős and Nicolas article supplies the ordered distinct prime factorization, the consecutive reciprocal gap sum, the strict champion test, the inclusive prime product and the first champion question. The frozen manuscript and target keep all five components. The surrounding discussion and Theorem One specify the eventual range. The floor reduction preserves the product and all comparisons. Theorem One disproves the affirmative target at every sufficiently large cutoff and concludes on printed page 383. The all-pairs prime factor question, its conditional Theorem Two, and the later conjecture over positive divisor pairs have independent source locations.",
+  "source_digest": "fe6bb6f86e73fd02d2333c1a1219ff47d57ee22cbdfae716b13996f562a5b3bb",
+  "target_id": "proposition"
+}
